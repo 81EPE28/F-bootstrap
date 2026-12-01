@@ -3,14 +3,12 @@
   system ? "x86_64-linux",
 }:
 let
+  sources = import ./lon.nix;
   nixPkgs =
     if pkgs != null then
       pkgs
     else
-      import (builtins.fetchGit {
-        url = "https://github.com/NixOS/nixpkgs.git";
-        ref = "master";
-      }) { inherit system; };
+      import sources.nixpkgs { inherit system; };
   boot = nixPkgs.minimal-bootstrap;
 in
 {

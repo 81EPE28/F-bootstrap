@@ -1,5 +1,5 @@
 {
-  description = "F-bootstrap: standalone minimal bootstrap seed repository for Finix";
+  description = "F-bootstrap: minimal bootstrap seed repository for Finix";
 
   outputs =
     { self }:
